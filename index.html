@@ -176,6 +176,12 @@
     .contact-form textarea { min-height: 140px; resize: vertical; }
     .contact-form .btn { justify-self: center; border: 0; cursor: pointer; margin-top: 8px; }
     .contact-alt { margin-top: 28px; color: var(--mist); font-size: 15px; }
+    .ai-check { padding: 80px 0; background: var(--night-2); }
+    .ai-check-box { max-width: 760px; margin: 0 auto; border: 1px solid var(--line); border-top: 3px solid var(--maple); border-radius: 18px; padding: 40px 36px; background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)); text-align: center; }
+    .ai-check-box h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0; }
+    .ai-check-box > p { color: var(--mist); margin: 16px auto 28px; max-width: 560px; }
+    .ai-check .contact-form { max-width: 520px; }
+    .ai-check-note { margin: 18px 0 0; color: var(--mist); font-size: 14px; }
 
     footer { border-top: 4px solid var(--maple); background: #000; padding: 36px 0; font-size: 13px; color: var(--mist); }
     footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -237,6 +243,26 @@ posthog.init("phc_nv2jjj4XT3zcxw9emkhMQZwCRZpPedfz2yPPwEqN8KZb",{api_host:"https
       <svg class="treeline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
         <path fill="currentColor" d="M0 160V118l18-30 14 22 16-48 16 40 12-22 18 34 20-62 20 50 14-26 16 30 22-70 22 58 14-24 16 28 20-52 18 44 12-20 16 26 24-74 24 64 14-26 14 22 20-46 18 38 14-24 18 32 22-66 22 56 12-20 16 24 20-50 18 42 14-22 18 30 24-72 24 62 12-22 16 26 20-48 18 40 14-24 16 28 22-64 22 54 14-24 16 30 20-54 18 46 12-20 18 32 24-70 24 60 14-26 14 22 20-46 18 38 14-22 16 28 22-62 22 52 12-20 16 24 20-50 18 42 14-24 18 30 24-68 24 58 14-24 14 22 20-48 18 40 14-22 16 26 22-60 22 50 12-20 16 24 V160Z"/>
       </svg>
+    </section>
+
+    <section class="ai-check" id="ai-check" aria-labelledby="ai-check-title">
+      <div class="wrap">
+        <div class="ai-check-box">
+          <h2 id="ai-check-title">Is AI Recommending Your Business?</h2>
+          <p>Find out how visible your business is on ChatGPT, Gemini and Perplexity, and discover which competitors are being recommended instead.</p>
+          <form class="contact-form" name="ai-check" method="POST" action="https://api.web3forms.com/submit" onsubmit="posthog.capture('ai_check_requested')">
+            <input type="hidden" name="access_key" value="5f5b4af3-1392-43d2-bb77-ffd7bb30c034">
+            <input type="hidden" name="subject" value="New AI Visibility Assessment request">
+            <input type="hidden" name="from_name" value="Boreal Frontier website">
+            <input type="hidden" name="redirect" value="https://borealfrontier.com/thanks.html">
+            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+            <label>Business website <input type="text" name="website" placeholder="www.yourbusiness.com" inputmode="url" autocomplete="url" required></label>
+            <label>Email <input type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required></label>
+            <button class="btn btn-primary" type="submit">Request my free AI visibility assessment</button>
+          </form>
+          <p class="ai-check-note">Free, no obligation. We'll email your results.</p>
+        </div>
+      </div>
     </section>
 
     <section id="what-we-do" aria-labelledby="wwd-title">
